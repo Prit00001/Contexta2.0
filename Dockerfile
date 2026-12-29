@@ -37,7 +37,7 @@ RUN if [ "$WITH_OTEL" = "true" ]; then pip install -r requirements-otel.txt; fi
 # Bake the embedding model and the reranker (RERANK_MODEL default) into the image so cold starts don't download it (and so a missing
 # network at runtime can't silently drop retrieval to hash embeddings).
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='sentence-transformers/all-MiniLM-L6-v2', cache_dir='/app/.model_cache')" \
-    && python -c "from fastembed.rerank.cross_encoder import TextCrossEncoder; TextCrossEncoder(model_name='Xenova/ms-marco-MiniLM-L-6-v2', cache_dir='/app/.model_cache')"
+    && python -c "from fastembed.rerank.cross_encoder import TextCrossEncoder; TextCrossEncoder(model_name='Xenova/ms-marco-MiniLM-L-12-v2', cache_dir='/app/.model_cache')"
 
 COPY . .
 COPY --from=frontend /fe/dist /app/frontend/dist

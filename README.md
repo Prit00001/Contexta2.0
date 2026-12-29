@@ -33,7 +33,7 @@ FastAPI · LangGraph · LangChain · FAISS · fastembed (all-MiniLM-L6-v2, ONNX)
 | Metrics | `GET /metrics` (Prometheus): answers by outcome, latency, per-stage durations, LLM calls, 429s — no user content |
 | Workspace Q&A on the graph | `/workspaces/{id}/ask` returns the same `outcome` / `claims` / `citation_check` / `workflow` as `/ask` |
 | Fast offline start | Uncached model + no network: 46 s → ~5 s before falling back to hash embeddings |
-| Reranking | **On by default** (`RERANK_MODEL=Xenova/ms-marco-MiniLM-L-6-v2`, `none` to disable): a small cross-encoder reorders the top 20 sources — R@1 0.711 → 0.783, +0.4 s, 411 MB peak RAM |
+| Reranking | **On by default** (`RERANK_MODEL=Xenova/ms-marco-MiniLM-L-12-v2`, `none` to disable): a small cross-encoder reorders the top 20 sources — library R@1 0.711 without reranking, 0.783 with the earlier L-6 model, 0.802 with L-12 (R@5 0.991 with L-6, 0.982 with L-12). Rerank time is ~1.8× L-6 ([CONFIGURATION](docs/operations/CONFIGURATION.md)) |
 | Follow-up questions | Send `history` (last ≤3 turns) with `/ask` or `/ask/stream`; the follow-up is rewritten into a standalone question (`standalone_question`). Nothing is stored or logged server-side; the web page keeps turns in tab memory only |
 | Library + arXiv ranking | First measurement of the default path (library + live arXiv): arXiv was pushing out the library paper (R@1 0.711 → 0.603). A library prior and shorter rerank passages bring it to R@1 0.765 / R@5 0.944 with arXiv still ~half the sources, rerank ~0.5 s → [ADR-005](docs/decisions/ADR-005-library-prior.md) |
 | Streaming answers | `POST /ask/stream` (server-sent events): sources first, then answer tokens as the model writes, then the full validated `/ask` response; the web page uses it |
