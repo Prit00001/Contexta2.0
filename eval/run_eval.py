@@ -106,7 +106,7 @@ def ndcg_at_k(ranked_ids: list[str], gold: set[str], k: int) -> float:
     return dcg / idcg if idcg > 0 else 0.0
 
 
-DEFAULT_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"  # also Settings.rerank_model's default
+DEFAULT_RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-12-v2"  # also Settings.rerank_model's default
 ARXIV_SNAPSHOT = ROOT / "dataset" / "arxiv_snapshot.jsonl"
 _ARXIV_ABS = re.compile(r"arxiv\.org/abs/([\w.\-/]+?)(v\d+)?/?$")
 
@@ -488,7 +488,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-llm", action="store_true", help="also run answer-quality metrics (real API calls)")
     parser.add_argument(
-        "--rerank", action="store_true", help="cross-encoder reranking (P2-07); downloads ~80 MB the first time"
+        "--rerank", action="store_true", help="cross-encoder reranking (P2-07); downloads ~120 MB the first time"
     )
     parser.add_argument(
         "--arxiv",
